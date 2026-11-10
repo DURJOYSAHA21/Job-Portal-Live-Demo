@@ -1,0 +1,7 @@
+# Hide PHP errors from visitors by default, on every page, including pages
+# that are opened directly and never load errors.php. errors.php turns them
+# back on when config.php has "debug" => true. (Only applies when Apache runs
+# PHP as a module, like XAMPP; other hosts set this in php.ini.)
+<IfModule php_module>
+    php_flag display_errors off
+</IfModule>

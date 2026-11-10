@@ -1,0 +1,13 @@
+# Uploaded files are data, never code.
+# No folder listings, so nobody can browse every uploaded file.
+Options -Indexes
+
+# Never run a script from here, whatever its name.
+<FilesMatch "\.(php\d?|phtml|phar|phps|cgi|pl|py|sh)$">
+    Require all denied
+</FilesMatch>
+
+# Make browsers trust the file type the server sends instead of guessing.
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>

@@ -1,0 +1,131 @@
+
+
+❯ last thing tell the approch to read and understand the changes u make what to read so that i understand the changes you made n the reasons of it
+
+Here's a reading plan that goes from the big picture to the details. Three files cover everything:
+
+┌──────────────────────────────────┬───────────────────────────────────┐
+│               File               │         What it tells you         │
+├──────────────────────────────────┼───────────────────────────────────┤
+│ job-portal\README.md             │ What the project is now (the big  │
+│                                  │ picture)                          │
+├──────────────────────────────────┼───────────────────────────────────┤
+│ job-portal\CHANGES.md            │ Why each change was made, step by │
+│                                  │  step                             │
+├──────────────────────────────────┼───────────────────────────────────┤
+│ G:\cv-projects\CODE-CHANGES.html │ What changed, line by line        │
+└──────────────────────────────────┴───────────────────────────────────┘
+
+Step 1: Big picture (about 15 minutes)
+
+1. Read README.md (open it in VS Code and press Ctrl+Shift+V). It shows what the project does now, how it's organised, and the security table.
+2. Read the "Roadmap" section at the end of CHANGES.md. It lists all 24 steps in one line each, so you can see the whole journey before reading any step.
+
+Step 2: Read CHANGES.md by topic, not top to bottom (about 2–3 hours)
+
+The steps happened in time order, but they're easier to understand grouped by topic. Every step has the same parts. On a first pass, read only "Why" and "Learn", which is about 5 minutes per step. Skip "What changed" for now.
+
+Group: A. Making it run
+Steps: 1, 1b, 2
+What you'll understand: Why the original repo couldn't be set up, and how
+one database and one config file fixed it
+────────────────────────────────────────
+Group: B. Data bugs between modules
+Steps: 3, 3b, 13
+What you'll understand: Why the three modules disagreed about which ID
+means what. This explains the wrong applicants, the wrong companies and
+the missing replies. The most  important group for your module.
+────────────────────────────────────────
+Group: C. Security
+Steps: 4, 5, 6, 7, 8, 10
+What you'll understand: SQL injection, CSRF, sessions, uploads, error
+messages, role checks. Interviewers ask about  these.
+────────────────────────────────────────
+Group: D. One system
+Steps: 9b, 11, 11b, 12
+What you'll understand: Sidebar colour, the merged login and sign-up
+────────────────────────────────────────
+Group: E. Missing features from the brief
+Steps: 14–18, plus the "Check against the assignment brief" section
+What you'll understand: What the brief required that no single module had
+built
+
+Read in order A → B → C → D → E. Each group builds on the one before it.
+
+Step 3: See the code for each step (about 3–4 hours)
+
+Now reread each step, this time with "What changed", and keep CODE-CHANGES.html open alongside:
+1. In CHANGES.md, read one step's "Why" and "What changed".
+2. In CODE-CHANGES.html, open the same files and look at the red and green lines.
+3. Ask yourself: "Which line fixes the problem described in 'Why'?"
+
+Start with your own module (durjoy/) on the HTML page, since that's the part you'll present.
+
+Step 4: Watch it happen (about 30 minutes)
+
+Seeing a bug in action makes it stick. Three good ones to try at http://localhost:8099:
+- Messaging (step 13): as the employer, message Prachi. Log in as Prachi and reply. Log back in as the employer and the reply is there.
+- Roles (step 10): log in as the employer, then type a recruiter page's address into the browser. You get sent back to the login page.
+- Limits (step 17): as the admin, set "max jobs per employer" to 3, then try to post a 4th job as the employer.
+
+Step 5: Learn by re-applying (the best way to really understand)
+
+When you make the changes in your main repo, go one step at a time, in roadmap order:
+1. Read the step's "Why".
+2. Make the changes by hand using CODE-CHANGES.html. Don't copy and paste whole files.
+3. Test it in the browser.
+4. Commit with a message in your own words, for example "Fix employer messaging: show seeker replies".
+
+Doing this also gives your new repo a real Git history that shows your work. That helps, because the brief asks for feature branches and pull requests.
+
+Concepts to look up if a step feels unclear
+
+┌─────────────────────────┬───────┬───────────────────────────────────┐
+│         Concept         │ Steps │            Search for             │
+├─────────────────────────┼───────┼───────────────────────────────────┤
+│ Prepared statements     │ 4, 16 │ "PHP mysqli prepared statements   │
+│                         │       │ SQL injection"                    │
+├─────────────────────────┼───────┼───────────────────────────────────┤
+│ CSRF tokens             │ 5     │ "CSRF token PHP explained"        │
+├─────────────────────────┼───────┼───────────────────────────────────┤
+│ Session fixation,       │ 6     │ "session_regenerate_id why"       │
+│ HttpOnly cookies        │       │                                   │
+├─────────────────────────┼───────┼───────────────────────────────────┤
+│ Authentication vs       │ 10    │ "authentication vs authorization" │
+│ authorization           │       │                                   │
+├─────────────────────────┼───────┼───────────────────────────────────┤
+│ Safe file uploads       │ 7     │ "PHP secure file upload"          │
+├─────────────────────────┼───────┼───────────────────────────────────┤
+│ Foreign keys / IDs      │ 3     │ "MySQL foreign key user_id vs     │
+│ between tables          │       │ profile id"                       │
+└─────────────────────────┴───────┴───────────────────────────────────┘
+
+For interviews
+
+For each step, be able to answer three questions in your own words:
+1. What was wrong?
+2. How did you find it?
+3. How did you fix and test it?
+
+The answers are in each step's "Why", "Tested" and "Learn" sections. If you can explain groups B and C well, you can show real understanding of how web applications f them.
+
+
+
+
+
+To run it in your own XAMPP:
+1. Start Apache and MySQL in the XAMPP Control Panel.
+2. In phpMyAdmin, create the database job_portal_project with collation utf8mb4_unicode_ci. Then import database/schema.sql first and database/seed.sql second.
+3. Put the project folder in C:\xampp\htdocs\ and open http://localhost/<folder-name>/.
+
+If you already have an old job_portal_project database in XAMPP, drop it first or export a backup. The new schema has extra columns.
+
+Before uploading to hosting: set "debug" => false on the server, and put in that host's database name, user, password and port. config.php is in .gitignore, so it stays on your computer and won't be pushed to GitHub.
+
+Your files for the manual changes:
+- Why: G:\cv-projects\job-portal\CHANGES.md
+- What, line by line: G:\cv-projects\CODE-CHANGES.html
+- Your original code, if you need it: G:\cv-projects\_testing\original
+- The full history backup: G:\cv-projects\_testing\job-portal-history.bundle
+
+You can delete everything in G:\cv-projects\_testing once you're done; none of it is part of the project.

@@ -1,0 +1,13 @@
+.env
+vendor/
+node_modules/
+*.log
+
+# Files users upload while running the app (keep the folders)
+*/uploads/**/*
+!*/uploads/**/
+!*/uploads/**/.gitkeep
+!*/uploads/.htaccess
+
+# Real database settings (copy config.example.php to config.php)
+/config.php

@@ -1,0 +1,214 @@
+/* Merged sign-in / sign-up pages. Same look as the landing page (index.php). */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1f36 0%, #2d3250 50%, #1a1f36 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+    color: #e2e8f0;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 36px 32px;
+    backdrop-filter: blur(10px);
+}
+
+.auth-card.wide {
+    max-width: 560px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    margin-bottom: 24px;
+}
+
+.brand-icon {
+    font-size: 32px;
+    color: #a78bfa;
+}
+
+.brand-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    letter-spacing: 3px;
+}
+
+h1 {
+    font-size: 26px;
+    color: white;
+    text-align: center;
+}
+
+.lead {
+    text-align: center;
+    color: #a0aec0;
+    font-size: 14px;
+    margin: 8px 0 24px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #cbd5e0;
+    margin: 14px 0 6px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    font-size: 15px;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid #a78bfa;
+    outline-offset: 1px;
+    border-color: transparent;
+}
+
+.field-error {
+    color: #feb2b2;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.hint {
+    color: #a0aec0;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.btn-primary {
+    width: 100%;
+    margin-top: 24px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #6f4ef2;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-primary:hover {
+    background: #5b3be0;
+}
+
+.alert {
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.alert-error {
+    background: rgba(245, 101, 101, 0.15);
+    border: 1px solid rgba(245, 101, 101, 0.5);
+    color: #fed7d7;
+}
+
+.alert-success {
+    background: rgba(72, 187, 120, 0.15);
+    border: 1px solid rgba(72, 187, 120, 0.5);
+    color: #c6f6d5;
+}
+
+.switch {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #a0aec0;
+}
+
+.switch a {
+    color: #c4b5fd;
+}
+
+/* Account type picker on the sign-up page */
+.role-picker {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    border: none;
+    margin-bottom: 4px;
+}
+
+.role-picker legend {
+    font-size: 13px;
+    font-weight: 600;
+    color: #cbd5e0;
+    margin-bottom: 8px;
+}
+
+.role-option input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.role-option span {
+    display: block;
+    text-align: center;
+    padding: 14px 8px;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    font-weight: 600;
+    color: white;
+}
+
+.role-option small {
+    display: block;
+    font-weight: 400;
+    font-size: 11px;
+    color: #a0aec0;
+    margin-top: 4px;
+}
+
+.role-option input:checked + span {
+    border-color: #a78bfa;
+    background: rgba(124, 93, 250, 0.25);
+}
+
+.role-option input:focus-visible + span {
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+    .role-picker {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-card {
+        padding: 28px 20px;
+    }
+}
