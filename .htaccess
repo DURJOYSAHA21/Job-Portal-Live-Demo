@@ -5,3 +5,15 @@
 <IfModule php_module>
     php_flag display_errors off
 </IfModule>
+
+# Send every visitor to the HTTPS address, so the browser never shows
+# "Not secure". Behind a proxy like InfinityFree's, HTTPS may only show in X-Forwarded-Proto,
+# so both checks are needed to avoid a redirect loop. localhost is left alone
+# so XAMPP keeps working over plain HTTP.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
