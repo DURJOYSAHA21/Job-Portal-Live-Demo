@@ -31,6 +31,9 @@ function invalid($errors, $key)
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create account - HireHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="auth.css">
 </head>
 <body>
@@ -38,14 +41,14 @@ function invalid($errors, $key)
         <main class="auth-form-side">
             <header class="auth-top">
                 <a href="../index.php" class="brand">
-                    <span class="brand-mark">H</span>
-                    <span class="brand-name">HireHub</span>
+                    <span class="brand-mark" aria-hidden="true"></span>
+                    <span class="brand-name">hirehub</span>
                 </a>
                 <a href="../index.php" class="back-link">&larr; Back to home</a>
             </header>
 
             <div class="auth-body">
-                <h1>Create your account</h1>
+                <h1>Create your <em>account.</em></h1>
                 <p class="lead">Free, and takes about a minute.</p>
 
                 <form method="post" action="signup-controller.php" novalidate>
@@ -148,12 +151,10 @@ function invalid($errors, $key)
         </main>
 
         <aside class="auth-visual" aria-hidden="true">
-            <div class="orb orb-1"></div>
-            <div class="orb orb-2"></div>
             <div class="visual-inner">
                 <div class="perk-panel" data-for="seeker" <?php echo $role === "seeker" ? "" : "hidden"; ?>>
                     <span class="perk-badge">For job seekers</span>
-                    <h2>Your next job, without the chaos.</h2>
+                    <h2>Your next job, <em>without the chaos.</em></h2>
                     <ul class="perks">
                         <li><strong>Live job search</strong>Filter by category, location, type and salary as you type.</li>
                         <li><strong>One-click apply</strong>Upload your PDF résumé once, use it everywhere.</li>
@@ -162,7 +163,7 @@ function invalid($errors, $key)
                 </div>
                 <div class="perk-panel" data-for="employer" <?php echo $role === "employer" ? "" : "hidden"; ?>>
                     <span class="perk-badge">For employers</span>
-                    <h2>Hire faster with a pipeline that's always clear.</h2>
+                    <h2>Hire faster, with a pipeline that's <em>always clear.</em></h2>
                     <ul class="perks">
                         <li><strong>Post in minutes</strong>Publish, close, repost or save jobs as drafts.</li>
                         <li><strong>Track every applicant</strong>Move people from submitted to hired in one place.</li>
@@ -171,7 +172,7 @@ function invalid($errors, $key)
                 </div>
                 <div class="perk-panel" data-for="recruiter" <?php echo $role === "recruiter" ? "" : "hidden"; ?>>
                     <span class="perk-badge">For recruiters</span>
-                    <h2>Every client and candidate in one view.</h2>
+                    <h2>Every client and candidate <em>in one view.</em></h2>
                     <ul class="perks">
                         <li><strong>Client companies</strong>Post and manage jobs on behalf of each client.</li>
                         <li><strong>Candidate search</strong>Find people by skill and experience, then reach out.</li>

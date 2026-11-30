@@ -20,6 +20,9 @@ $demoAccounts = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign in - HireHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="auth.css">
 </head>
 <body>
@@ -27,14 +30,14 @@ $demoAccounts = [
         <main class="auth-form-side">
             <header class="auth-top">
                 <a href="../index.php" class="brand">
-                    <span class="brand-mark">H</span>
-                    <span class="brand-name">HireHub</span>
+                    <span class="brand-mark" aria-hidden="true"></span>
+                    <span class="brand-name">hirehub</span>
                 </a>
                 <a href="../index.php" class="back-link">&larr; Back to home</a>
             </header>
 
             <div class="auth-body">
-                <h1>Welcome back</h1>
+                <h1>Welcome <em>back.</em></h1>
                 <p class="lead">One sign-in for job seekers, employers, recruiters and admins. We'll take you to the right dashboard.</p>
 
                 <?php if ($error): ?>
@@ -73,7 +76,7 @@ $demoAccounts = [
                 </form>
 
                 <div class="demo-box">
-                    <p class="demo-title"><span class="spark">&#10022;</span> Just exploring? Pick a demo account</p>
+                    <p class="demo-title">Just looking around? Use a demo account</p>
                     <div class="demo-chips">
                         <?php foreach ($demoAccounts as [$label, $demoEmail, $demoPass]): ?>
                             <button type="button" class="chip" data-email="<?php echo $demoEmail; ?>" data-pass="<?php echo $demoPass; ?>">
@@ -89,8 +92,6 @@ $demoAccounts = [
         </main>
 
         <aside class="auth-visual" aria-hidden="true">
-            <div class="orb orb-1"></div>
-            <div class="orb orb-2"></div>
             <div class="visual-inner">
                 <div class="mock mock-job">
                     <div class="mock-row">
@@ -123,7 +124,7 @@ $demoAccounts = [
                 </div>
 
                 <div class="visual-copy">
-                    <h2>Pick up right where you left off.</h2>
+                    <h2>Pick up right where you <em>left off.</em></h2>
                     <p>Applications, applicants, clients and reports: all waiting in your dashboard.</p>
                 </div>
             </div>

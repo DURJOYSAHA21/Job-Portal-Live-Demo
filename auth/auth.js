@@ -46,7 +46,7 @@
         num: function (v) { return /[0-9]/.test(v); },
         sym: function (v) { return /[\W_]/.test(v); }
     };
-    var colors = ['#f87171', '#f87171', '#fb923c', '#facc15', '#a3e635', '#4ade80'];
+    var colors = ['#b42318', '#b42318', '#c2410c', '#b7791f', '#4d7c0f', '#1e4d3b'];
 
     function update() {
         var v = pw.value, passed = 0;
