@@ -7,7 +7,9 @@ structure and AJAX, as a three-person team project.
 
 Use it either **per role** (four portals, one per module) or as **one platform**:
 a single sign-in that works out who you are, and a single sign-up with an
-account-type choice.
+account-type choice. The landing page explains each role, gives a screenshot
+tour of the dashboards and lists the demo logins; the sign-in page can fill in
+a demo account with one click.
 
 **Live demo: <https://hirehub.infinityfreeapp.com>** (log in with the
 [demo accounts](#demo-accounts) below)
@@ -20,7 +22,7 @@ account-type choice.
 
 | Role | What they can do |
 |---|---|
-| **Everyone** | Admin announcements on every dashboard · one sign-in for every role (redirects to the right dashboard) · one sign-up for job seekers, employers and recruiters (employers and recruiters then add company / agency details and wait for admin approval) |
+| **Everyone** | Landing page with a card per role, how-it-works steps and a dashboard tour · one sign-in for every role (redirects to the right dashboard, one-click demo accounts) · one sign-up for job seekers, employers and recruiters with a live password checklist (employers and recruiters then add company / agency details and wait for admin approval) · admin announcements on every dashboard |
 | **Employer** | Two-step sign-up with company profile and logo · post, edit, close, repost and draft jobs · view and filter applicants (AJAX) · move applicants through *submitted → reviewed → shortlisted → interview → hired / rejected* · two-way messages with applicants · company and per-job analytics · see recruiters working with the company · file complaints |
 | **Recruiter** | Agency profile · manage client companies (registered or standalone) · post jobs for clients · search candidates by skill and experience (AJAX) · send outreach to candidates · candidate pipeline across all clients · placement history · analytics and per-client reports |
 | **Job seeker** | Profile with résumé and photo · browse and filter jobs (AJAX) · apply with a PDF résumé · save jobs · job alerts with notifications when a matching job is posted · choose whether recruiters may see the résumé · messages with employers and recruiter outreach · track and withdraw applications · report a job |
@@ -66,8 +68,9 @@ flowchart LR
 
 ```
 job-portal/
-├── index.php            # landing page: 4 role portals + "Sign in to HireHub"
-├── auth/                # one sign-in and one sign-up for the whole platform
+├── index.php            # landing page (styles and screenshots in assets/landing/)
+├── assets/landing/      # landing page CSS and dashboard screenshots
+├── auth/                # one sign-in and one sign-up for the whole platform (+ auth.js, photos in img/)
 ├── config.example.php   # copy to config.php (DB settings, debug switch)
 ├── csrf.php             # CSRF tokens + session cookie hardening
 ├── errors.php           # show errors locally, hide + log them in production
@@ -140,8 +143,9 @@ The full list of what was found, how it was fixed and how it was tested
    mysql -u root job_portal_project < database/seed.sql
    ```
 4. Copy `config.example.php` to `config.php`. Locally, set `"debug" => true`.
-5. Open <http://localhost/job-portal/> and pick a portal, or use **Sign in to HireHub**
-   (one login for every role) / **Create an account**.
+5. Open <http://localhost/job-portal/> and click **Sign in** (one login for every role)
+   or **Get started** to create an account. Each role's own portal is linked from the
+   "Who it's for" cards.
 
 ## Demo accounts
 
@@ -155,7 +159,15 @@ Local demo data from `database/seed.sql`. All people and companies are fictional
 | Admin | progga@gmail.com | Progga12@ |
 | Any `@example.com` user | | Demo1234@ |
 
-All of these work on both the role portals and the merged **Sign in to HireHub** page.
+All of these work on both the role portals and the merged **Sign in** page, where the
+demo-account buttons fill them in for you.
+
+## Credits
+
+The photos on the sign-in and sign-up pages are from Unsplash (free under the
+[Unsplash License](https://unsplash.com/license)):
+[charlesdeluvio](https://unsplash.com/photos/rRWiVQzLm7k) and
+[WOCinTech Chat](https://unsplash.com/photos/wKtu9VLr5JM).
 
 ## Known limitations
 
