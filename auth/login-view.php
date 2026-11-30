@@ -44,7 +44,7 @@ unset($_SESSION["auth_error"], $_SESSION["auth_success"], $_SESSION["auth_email"
 
         <p class="switch">New to HireHub? <a href="signup-view.php">Create an account</a></p>
         <p class="switch">
-            <a href="../index.php">&larr; Back to portal choice</a>
+            <a href="../index.php">&larr; Back to home</a>
         </p>
     </main>
 </body>
