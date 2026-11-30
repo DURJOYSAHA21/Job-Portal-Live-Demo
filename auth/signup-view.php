@@ -31,9 +31,6 @@ function invalid($errors, $key)
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create account - HireHub</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="auth.css">
 </head>
 <body>
@@ -150,41 +147,34 @@ function invalid($errors, $key)
             </div>
         </main>
 
-        <aside class="auth-visual" aria-hidden="true">
-            <div class="visual-inner">
-                <div class="perk-panel" data-for="seeker" <?php echo $role === "seeker" ? "" : "hidden"; ?>>
-                    <span class="perk-badge">For job seekers</span>
-                    <h2>Your next job, <em>without the chaos.</em></h2>
-                    <ul class="perks">
-                        <li><strong>Live job search</strong>Filter by category, location, type and salary as you type.</li>
-                        <li><strong>One-click apply</strong>Upload your PDF résumé once, use it everywhere.</li>
-                        <li><strong>Job alerts</strong>Get notified the moment a matching role is posted.</li>
-                    </ul>
+        <aside class="auth-visual">
+            <div class="photo-panel">
+                <img class="photo" src="img/signup.webp" alt="" width="1067" height="1600">
+                <div class="mock mock-row" aria-hidden="true">
+                    <span class="check-dot"></span>
+                    <div>
+                        <strong>Interview booked</strong>
+                        <small>Sunday, 11:00 &middot; Nexus Soft Ltd</small>
+                    </div>
                 </div>
-                <div class="perk-panel" data-for="employer" <?php echo $role === "employer" ? "" : "hidden"; ?>>
-                    <span class="perk-badge">For employers</span>
-                    <h2>Hire faster, with a pipeline that's <em>always clear.</em></h2>
-                    <ul class="perks">
-                        <li><strong>Post in minutes</strong>Publish, close, repost or save jobs as drafts.</li>
-                        <li><strong>Track every applicant</strong>Move people from submitted to hired in one place.</li>
-                        <li><strong>See what works</strong>Company and per-job analytics.</li>
-                    </ul>
+                <div class="photo-copy">
+                    <div class="perk-panel" data-for="seeker" <?php echo $role === "seeker" ? "" : "hidden"; ?>>
+                        <span class="perk-badge">For job seekers</span>
+                        <h2>Your next job, <em>without the chaos.</em></h2>
+                        <p>Search live, apply with one résumé, and always know where each application stands.</p>
+                    </div>
+                    <div class="perk-panel" data-for="employer" <?php echo $role === "employer" ? "" : "hidden"; ?>>
+                        <span class="perk-badge">For employers</span>
+                        <h2>Hire faster, with a pipeline that's <em>always clear.</em></h2>
+                        <p>Post jobs in minutes and move every applicant from submitted to hired in one place.</p>
+                    </div>
+                    <div class="perk-panel" data-for="recruiter" <?php echo $role === "recruiter" ? "" : "hidden"; ?>>
+                        <span class="perk-badge">For recruiters</span>
+                        <h2>Every client and candidate <em>in one view.</em></h2>
+                        <p>Manage client jobs, search candidates by skill, and track placements across all clients.</p>
+                    </div>
                 </div>
-                <div class="perk-panel" data-for="recruiter" <?php echo $role === "recruiter" ? "" : "hidden"; ?>>
-                    <span class="perk-badge">For recruiters</span>
-                    <h2>Every client and candidate <em>in one view.</em></h2>
-                    <ul class="perks">
-                        <li><strong>Client companies</strong>Post and manage jobs on behalf of each client.</li>
-                        <li><strong>Candidate search</strong>Find people by skill and experience, then reach out.</li>
-                        <li><strong>One pipeline</strong>Placements and reports across all clients.</li>
-                    </ul>
-                </div>
-
-                <div class="mock mock-stats">
-                    <div><strong>4</strong><small>dashboards</small></div>
-                    <div><strong>6</strong><small>hiring stages</small></div>
-                    <div><strong>1</strong><small>login for all</small></div>
-                </div>
+                <a class="photo-credit" href="https://unsplash.com/photos/wKtu9VLr5JM" rel="noopener">Photo: WOCinTech Chat / Unsplash</a>
             </div>
         </aside>
     </div>

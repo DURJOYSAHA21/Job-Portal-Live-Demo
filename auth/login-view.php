@@ -20,9 +20,6 @@ $demoAccounts = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign in - HireHub</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="auth.css">
 </head>
 <body>
@@ -91,20 +88,10 @@ $demoAccounts = [
             </div>
         </main>
 
-        <aside class="auth-visual" aria-hidden="true">
-            <div class="visual-inner">
-                <div class="mock mock-job">
-                    <div class="mock-row">
-                        <span class="logo-dot">N</span>
-                        <div>
-                            <strong>Backend Developer (PHP)</strong>
-                            <small>Nexus Soft Ltd &middot; Dhaka</small>
-                        </div>
-                    </div>
-                    <div class="tags"><span>Full time</span><span>Mid level</span><span>&#2547;60k&ndash;90k</span></div>
-                </div>
-
-                <div class="mock mock-pipeline">
+        <aside class="auth-visual">
+            <div class="photo-panel">
+                <img class="photo" src="img/login.webp" alt="" width="1067" height="1600">
+                <div class="mock" aria-hidden="true">
                     <small class="mock-label">Your application</small>
                     <ol class="pipe">
                         <li class="done">Submitted</li>
@@ -114,19 +101,11 @@ $demoAccounts = [
                         <li>Hired</li>
                     </ol>
                 </div>
-
-                <div class="mock mock-toast">
-                    <span class="pulse"></span>
-                    <div>
-                        <strong>New message from Nexus Soft</strong>
-                        <small>"Are you free for an interview on Sunday?"</small>
-                    </div>
-                </div>
-
-                <div class="visual-copy">
+                <div class="photo-copy">
                     <h2>Pick up right where you <em>left off.</em></h2>
                     <p>Applications, applicants, clients and reports: all waiting in your dashboard.</p>
                 </div>
+                <a class="photo-credit" href="https://unsplash.com/photos/rRWiVQzLm7k" rel="noopener">Photo: charlesdeluvio / Unsplash</a>
             </div>
         </aside>
     </div>
